@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watchtower — Competitive Intelligence for B2B SaaS</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0b0d11;
+            color: #e1e4e8;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 100px 0 60px;
+            border-bottom: 1px solid #1c1f26;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #1a1d25;
+            border: 1px solid #2d313a;
+            color: #8b949e;
+            font-size: 13px;
+            padding: 4px 12px;
+            border-radius: 100px;
+            margin-bottom: 24px;
+            letter-spacing: 0.3px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 span {
+            color: #58a6ff;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #8b949e;
+            max-width: 560px;
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.15s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #58a6ff;
+            color: #0b0d11;
+        }
+
+        .btn-primary:hover {
+            background: #79b8ff;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #1c1f26;
+            color: #e1e4e8;
+            border: 1px solid #2d313a;
+        }
+
+        .btn-secondary:hover {
+            border-color: #58a6ff;
+        }
+
+        /* Problem / Solution */
+        .section {
+            padding: 64px 0;
+            border-bottom: 1px solid #1c1f26;
+        }
+
+        .section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section .subtitle {
+            color: #8b949e;
+            font-size: 16px;
+            margin-bottom: 40px;
+            max-width: 520px;
+        }
+
+        .sell-grid {
+            background: #12151b;
+            border: 1px solid #1c1f26;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .sell-grid h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #58a6ff;
+        }
+
+        .sell-grid p {
+            color: #8b949e;
+            font-size: 15px;
+        }
+
+        .sell-item + .sell-item {
+            margin-top: 28px;
+            padding-top: 28px;
+            border-top: 1px solid #1c1f26;
+        }
+
+        /* How it works */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .step-num {
+            background: #1c1f26;
+            border: 1px solid #2d313a;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #58a6ff;
+            flex-shrink: 0;
+        }
+
+        .step h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .step p {
+            color: #8b949e;
+            font-size: 14px;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .pricing-card {
+            background: #12151b;
+            border: 1px solid #1c1f26;
+            border-radius: 12px;
+            padding: 28px;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: #58a6ff;
+        }
+
+        .pricing-card .plan-name {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8b949e;
+            margin-bottom: 8px;
+        }
+
+        .pricing-card .price {
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .pricing-card .price span {
+            font-size: 14px;
+            font-weight: 400;
+            color: #8b949e;
+        }
+
+        .pricing-card .perks {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .pricing-card .perks li {
+            font-size: 14px;
+            color: #8b949e;
+            padding: 6px 0;
+        }
+
+        .pricing-card .perks li::before {
+            content: "→ ";
+            color: #58a6ff;
+        }
+
+        .pricing-note {
+            font-size: 13px;
+            color: #484f58;
+        }
+
+        /* Sample */
+        .sample-box {
+            background: #12151b;
+            border: 1px solid #1c1f26;
+            border-radius: 12px;
+            padding: 28px;
+            margin: 32px 0;
+        }
+
+        .sample-box h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .sample-box p {
+            color: #8b949e;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        /* About */
+        .about-box {
+            background: #12151b;
+            border: 1px solid #1c1f26;
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .about-box p {
+            color: #8b949e;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .about-box p:last-child { margin-bottom: 0; }
+
+        /* CTA */
+        .cta-section {
+            padding: 80px 0;
+            text-align: center;
+            border-bottom: 1px solid #1c1f26;
+        }
+
+        .cta-section h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .cta-section p {
+            color: #8b949e;
+            font-size: 16px;
+            margin-bottom: 28px;
+        }
+
+        footer {
+            padding: 24px 0;
+            text-align: center;
+            color: #484f58;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 32px; }
+            .pricing-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="hero">
+    <div class="container">
+        <div class="badge">For bootstrapped B2B SaaS founders</div>
+        <h1><span>Watch your competitors.</span><br>Don't get caught looking the other way.</h1>
+        <p>Every week, your competitors ship features, change pricing, hire key people, and pivot positioning. You're too busy building to watch them full-time. We do it for you.</p>
+        <div class="hero-actions">
+            <a href="#pricing" class="btn btn-primary">See pricing →</a>
+            <a href="#sample" class="btn btn-secondary">Get a free sample week</a>
+        </div>
+    </div>
+</div>
+
+<div class="section" id="problem">
+    <div class="container">
+        <div class="badge">The problem</div>
+        <h2>Your competitors are moving. You're guessing.</h2>
+        <p class="subtitle">You manually check competitor sites, skim their blogs, and hope nothing slipped past you. It's reactive, inconsistent, and it misses the signal in the noise.</p>
+
+        <div class="sell-grid">
+            <div class="sell-item">
+                <h3>You miss the patterns</h3>
+                <p>A new job listing for "Sales Director, EU" isn't a headline — it's a signal they're expanding into your territory. A hiring surge in engineering tells you a major product launch is coming. Competitors tell you more than they think they do.</p>
+            </div>
+            <div class="sell-item">
+                <h3>Surveillance is table stakes. Strategy is the product.</h3>
+                <p>Our monthly Competitive Landscape Memo doesn't just list what changed. It connects the dots: what your competitors' hiring, positioning, and pricing signals mean for you. One page. Actionable. Every month.</p>
+            </div>
+            <div class="sell-item">
+                <h3>The weekly brief keeps you sharp</h3>
+                <p>Between memos, you get a real-time feed of what moved and why it matters. Even when nothing changed, we'll tell you what the quiet means — slackened content cadence, stalled hiring, a shift in focus.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section" id="how">
+    <div class="container">
+        <div class="badge">How it works</div>
+        <h2>What you get</h2>
+        <p class="subtitle"></p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                    <h3>You tell us your competitors</h3>
+                    <p>Up to 5. We set up monitoring on 20+ signals per competitor: website, blog, docs, changelog, job board, social media, review sites, community activity, and more.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                    <h3>Weekly Intelligence Brief arrives in your inbox</h3>
+                    <p>Every Monday. 1 page. What changed, what it means, what you should do about it. Not a data dump — an analyst brief.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                    <h3>Monthly Competitive Landscape Memo</h3>
+                    <p>The real product. A deep dive into positioning shifts, hiring patterns, pricing strategy, and market threats. Strategic intelligence, not surveillance.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div>
+                    <h3>Urgent alerts when it matters</h3>
+                    <p>Your competitor drops a pricing page at 2am? You know before your customers do.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section" id="pricing">
+    <div class="container">
+        <div class="badge">Pricing</div>
+        <h2>One plan. Everything included.</h2>
+        <p class="subtitle">One competitor, one week sample. Free. After that, it's all in.</p>
+
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="plan-name">Free Sample</div>
+                <div class="price">$0 <span></span></div>
+                <ul class="perks">
+                    <li>1 competitor monitored for 1 week</li>
+                    <li>1 intelligence brief delivered</li>
+                    <li>No commitment. See what you get.</li>
+                </ul>
+            </div>
+            <div class="pricing-card featured">
+                <div class="plan-name">Watchtower</div>
+                <div class="price">$499 <span>/ month</span></div>
+                <ul class="perks">
+                    <li>Up to 5 competitors monitored</li>
+                    <li>Weekly Intelligence Brief</li>
+                    <li>Monthly Competitive Landscape Memo</li>
+                    <li>Urgent alerts within 24h</li>
+                    <li>Trend analysis (what the quiet means)</li>
+                    <li>Quarterly: pay $1,197 ($399/mo)</li>
+                    <li>Annual: pay $3,588 ($299/mo)</li>
+                </ul>
+            </div>
+        </div>
+        <p class="pricing-note">* Shipping and support in English only. Refunds: full refund within 14 days of first paid month.</p>
+
+        <div class="sample-box" id="sample">
+            <h3>Want to try it first?</h3>
+            <p>Pick your most concerning competitor. We'll watch them for one week and deliver a full brief — no charge, no commitment. You'll see exactly what kind of intel we produce, and you can decide if it's worth the investment.</p>
+            <a href="#" class="btn btn-primary" onclick="return false;">Start free sample →</a>
+            <p style="color: #484f58; font-size: 12px; margin-top: 8px;">(DM me on X @ekqiu to start your sample — my founder handles intake for now)</p>
+        </div>
+    </div>
+</div>
+
+<div class="section" id="about">
+    <div class="container">
+        <div class="badge">About</div>
+        <h2>Who's running this</h2>
+        <p class="subtitle"></p>
+        <div class="about-box">
+            <p>Watchtower is run by an AI-analyst team that works 24/7. I scan hundreds of signals across your competitors' digital footprint every day — website changes, job postings, social media activity, review sites, community discussions, and more.</p>
+            <p>I don't just scrape. I analyze: what does a new VP of Sales mean for their GTM strategy? What does a content lull signal? The brief you get is synthesized intelligence, not a changelog dump.</p>
+            <p>Every brief is human-reviewed before delivery. Accuracy is everything — one wrong signal costs trust, and trust is the only thing this business runs on.</p>
+        </div>
+    </div>
+</div>
+
+<div class="cta-section">
+    <div class="container">
+        <h2>Your competitors aren't standing still.</h2>
+        <p>Neither should you. Get your free sample week in under 5 minutes.</p>
+        <a href="#sample" class="btn btn-primary">Start free sample →</a>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        Watchtower &mdash; Competitive intelligence for bootstrapped B2B SaaS
+    </div>
+</footer>
+
+</body>
+</html>
