@@ -1,9 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <circle cx="16" cy="16" r="13" fill="none" stroke="#58a6ff" stroke-width="1.5" opacity="0.3"/>
-  <circle cx="16" cy="16" r="8" fill="none" stroke="#58a6ff" stroke-width="1" opacity="0.4"/>
-  <circle cx="16" cy="16" r="3" fill="none" stroke="#58a6ff" stroke-width="1" opacity="0.6"/>
-  <path d="M16 3 Q26 8 26 16" fill="none" stroke="#58a6ff" stroke-width="1.2" stroke-linecap="round"/>
-  <path d="M16 5 Q24 9 24 16" fill="none" stroke="#58a6ff" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
-  <path d="M16 7 Q22 10 22 16" fill="none" stroke="#58a6ff" stroke-width="0.8" stroke-linecap="round" opacity="0.4"/>
-  <circle cx="16" cy="16" r="2" fill="#58a6ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="f" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M50 7 A43 43 0 0 1 93 50" fill="none" stroke="url(#g)" stroke-width="1.5" opacity="0.3"/>
+  <path d="M50 18 A32 32 0 0 1 82 50" fill="none" stroke="url(#g)" stroke-width="1.5" opacity="0.5"/>
+  <path d="M50 29 A21 21 0 0 1 71 50" fill="none" stroke="#58a6ff" stroke-width="2" opacity="0.7"/>
+  <path d="M50 7 A43 43 0 0 1 93 50 L50 50 Z" fill="url(#f)"/>
+  <circle cx="50" cy="50" r="5" fill="#58a6ff"/>
+  <circle cx="50" cy="50" r="2.5" fill="#fff" opacity="0.9"/>
 </svg>

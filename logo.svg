@@ -1,12 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <!-- Radar dish -->
-  <circle cx="16" cy="16" r="13" fill="none" stroke="#58a6ff" stroke-width="1.5" opacity="0.3"/>
-  <circle cx="16" cy="16" r="8" fill="none" stroke="#58a6ff" stroke-width="1" opacity="0.4"/>
-  <circle cx="16" cy="16" r="3" fill="none" stroke="#58a6ff" stroke-width="1" opacity="0.6"/>
-  <!-- Signal arcs -->
-  <path d="M16 3 Q26 8 26 16" fill="none" stroke="#58a6ff" stroke-width="1.2" stroke-linecap="round"/>
-  <path d="M16 5 Q24 9 24 16" fill="none" stroke="#58a6ff" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
-  <path d="M16 7 Q22 10 22 16" fill="none" stroke="#58a6ff" stroke-width="0.8" stroke-linecap="round" opacity="0.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer glow ring -->
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#58a6ff" stroke-width="1" opacity="0.08"/>
+
+  <!-- Radar arcs (top-right quadrant sweep) -->
+  <path d="M100 14 A86 86 0 0 1 186 100" fill="none" stroke="url(#glow)" stroke-width="2" opacity="0.3"/>
+  <path d="M100 30 A70 70 0 0 1 170 100" fill="none" stroke="url(#glow)" stroke-width="1.5" opacity="0.5"/>
+  <path d="M100 46 A54 54 0 0 1 154 100" fill="none" stroke="url(#glow)" stroke-width="1.5" opacity="0.65"/>
+  <path d="M100 62 A38 38 0 0 1 138 100" fill="none" stroke="#58a6ff" stroke-width="2" opacity="0.8"/>
+  <path d="M100 78 A22 22 0 0 1 122 100" fill="none" stroke="#58a6ff" stroke-width="2.5" opacity="0.9"/>
+
+  <!-- Sweeping signal arc (filled, semitransparent) -->
+  <path d="M100 14 A86 86 0 0 1 186 100 L100 100 Z" fill="url(#fade)" opacity="0.5"/>
+
   <!-- Center dot -->
-  <circle cx="16" cy="16" r="2" fill="#58a6ff"/>
+  <circle cx="100" cy="100" r="6" fill="#58a6ff"/>
+  <circle cx="100" cy="100" r="3" fill="#fff" opacity="0.9"/>
+
+  <!-- Subtle grid lines -->
+  <line x1="100" y1="5" x2="100" y2="195" stroke="#58a6ff" stroke-width="0.5" opacity="0.06"/>
+  <line x1="5" y1="100" x2="195" y2="100" stroke="#58a6ff" stroke-width="0.5" opacity="0.06"/>
 </svg>
