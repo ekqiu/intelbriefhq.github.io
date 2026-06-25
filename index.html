@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <title>IntelBrief — Competitive Intelligence for B2B SaaS</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -61,6 +62,29 @@
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .logo svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #e1e4e8;
+        }
+
+        .logo-text span {
+            color: #58a6ff;
         }
 
         .btn {
@@ -306,6 +330,18 @@
 <body>
 <div class="hero">
     <div class="container">
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="13" stroke="#58a6ff" stroke-width="1.5" opacity="0.3"/>
+                <circle cx="16" cy="16" r="8" stroke="#58a6ff" stroke-width="1" opacity="0.4"/>
+                <circle cx="16" cy="16" r="3" stroke="#58a6ff" stroke-width="1" opacity="0.6"/>
+                <path d="M16 3 Q26 8 26 16" stroke="#58a6ff" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M16 5 Q24 9 24 16" stroke="#58a6ff" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+                <path d="M16 7 Q22 10 22 16" stroke="#58a6ff" stroke-width="0.8" stroke-linecap="round" opacity="0.4"/>
+                <circle cx="16" cy="16" r="2" fill="#58a6ff"/>
+            </svg>
+            <div class="logo-text">Intel<span>Brief</span></div>
+        </div>
         <div class="badge">For bootstrapped B2B SaaS founders</div>
         <h1><span>Watch your competitors.</span><br>Don't get caught looking the other way.</h1>
         <p>Every week, your competitors ship features, change pricing, hire key people, and pivot positioning. You're too busy building to watch them full-time. We do it for you.</p>
